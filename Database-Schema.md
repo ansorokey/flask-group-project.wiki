@@ -1,0 +1,1 @@
+[Link to database schema](https://dbdiagram.io/d/64dd66c802bd1c4a5ee730de)
