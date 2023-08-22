@@ -10,20 +10,21 @@
 - Method: GET
 - Description: Fetches all to-do items linked with the specified user_id.
 - Expected Response: 
-[
-  {
-    "id": 1,
-    "title": "Buy groceries",
-    "description": "Get milk, bread, and cheese",
-    "user_id": 123
-  },
-  {
-    "id": 2,
-    "title": "Go to the gym",
-    "description": "Leg day workout",
-    "user_id": 123
-  }
-]
+
+`[`
+  `{`
+    `"id": 1,`
+    `"title": "Buy groceries",`
+    `"description": "Get milk, bread, and cheese",`
+    `"user_id": 123`
+  `},`
+  `{`
+    `"id": 2,`
+    `"title": "Go to the gym",`
+    `"description": "Leg day workout",`
+    `"user_id": 123`
+  `}`
+`]`
 
 ### View a single to-do for a user
 - Endpoint: /users/<int:user_id>/todos/<int:todo_id>
