@@ -15,7 +15,7 @@ Stretch Goals
 - A user should be able to enter text into the main input bar, select habit as the type, and be presented with the habit edit menu
 
 
-### ToDo's:
+### ToDos
 
 1. Listing All To-Dos:
 * Story: As a registered user, I want to view all my to-do items so that I can keep track of tasks I've created.
