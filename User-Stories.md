@@ -47,7 +47,7 @@
 - The user should see three status bars with icons, bars, and integer fraction for their health, experience, and mana 
 - When a user hovers a status bar the user should see a tool tip appear with a text output of the name of the status 
 
-## Home Page
+### Home Page
 - in the main page below menu bar and user bar a user should see an input field cenetered at the top with the placeholder text ‘Search’ Followed by a button labeled ‘Tags’
 - in the top right below the menu and user bars a user should see a purple button with the text ‘ + Add Task’ 
 - A user should see four cards on the main section of the page (habits, Dailies, To-do’s, and rewards)
