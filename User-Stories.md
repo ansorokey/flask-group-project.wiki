@@ -62,6 +62,9 @@
 - A user should be able to click the edit option and see the edit modal
 - A user should be able to click the delete options and see the delete confirmation modal
 - A user should be able to increment or decrement a habit's count using the corresponding buttons
+- A habit should have its counter cleared every 24 hours when set to Daily
+- A habit should have its counter cleared every week hours when set to Weekly
+- A habit should have its counter cleared every month hours when set to Monthly
 
 Stretch Goals
 - A user should be able to drag and drop to reorganize habits
