@@ -1,7 +1,27 @@
 # Backend API Routes
 
-## User Session
+## Users
+### GET all users
+Returns a list of user dictionaries
+GET /api/users/
+REQ Body: NONE
+Successful Response:
+Status Code: 200
+Headers: 
+  - Content-Type: application/json
+RES Body: 
+```
+{
+    "users": [
+        {
+            "email": "demo@aa.io",
+            "id": 1,
+            "username": "Demo"
+        },
 
+    ]
+}
+```
 ## Habits
 ### GET all habits of current user
 Returns an array of the habits belonging to signed-in user
