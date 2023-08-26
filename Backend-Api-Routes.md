@@ -3,36 +3,129 @@
 ## Users
 ### GET all users
 - Returns a list of user dictionaries
-- GET /api/users/
-- REQ Body: NONE
+- **GET** _/api/users/_
+- Request Body: NONE
 - Successful Response:
--- Status Code: 200
--- Headers: 
-  - Content-Type: application/json
-- RES Body: 
+  - Status Code: 200
+  - Headers: 
+    - Content-Type: application/json
+- Response Body: 
 ```
-{
-    "users": [
-        {
+{"users": 
+      [{
             "email": "demo@aa.io",
             "id": 1,
             "username": "Demo"
-        },
-
-    ]
+        }]
 }
 ```
+### GET user by id
+- Returns a dictionary with a users information
+- **GET** _/api/users/<int:id>_
+- Request Body: NONE
+- Successful Response:
+  - Status Code: 200
+  - Headers: 
+    - Content-Type: application/json
+- Response Body: 
+```
+{
+    "email": "demo@aa.io",
+    "id": 1,
+    "username": "Demo"
+}
+```
+
+## Authentication
+### Get signed in user
+- Authenticates a user
+- **GET** _/api/auth/_
+- Request Body: NONE
+- Successful Response:
+  - Status Code: 200
+  - Headers: 
+    - Content-Type: application/json
+- Response Body: 
+```
+{
+   "email": "demo@aa.io",
+   "id": 1,
+   "username": "Demo"
+}
+
+```
+### Log in
+- Logs a user in
+- **POST** _/api/auth/login_
+- Request Body: 
+```
+{
+  "email": "demo@aa.io",
+  "password": "password"
+}
+```
+- Successful Response:
+  - Status Code: 200
+  - Headers: 
+    - Content-Type: application/json
+- Response Body: 
+```
+{
+  "email": "demo@aa.io",
+  "id": 1,
+  "username": "Demo"
+}
+```
+### Log Out
+- Logs a user out
+- **GET** _/api/auth/logout_
+- Request Body: NONE
+- Successful Response:
+  - Status Code: 200
+  - Headers: 
+    - Content-Type: application/json
+- Response Body: 
+```
+{
+  "message": "User logged out"
+}
+```
+
+### Sign Up
+- Creates a new user and signs them in
+- **POST** _/api/auth/signup_
+- Request Body: 
+```
+{
+  "username": "Demo"
+  "email": "demo@aa.io",
+  "password": "password"
+}
+```
+- Successful Response:
+  - Status Code: 200
+  - Headers: 
+    - Content-Type: application/json
+- Response Body: 
+```
+{
+  "email": "demo@aa.io",
+  "id": 1,
+  "username": "Demo"
+}
+```
+
 ## Habits
 ### GET all habits of current user
-Returns an array of the habits belonging to signed-in user
-Requires Authentication
-GET /api/habits
-Example Body: None
-Successful Response: 
-Status Code: 200
-Headers: 
-  - Content-Type: application/json
-Body: 
+- Returns an array of the habits belonging to signed-in user
+- Requires Authentication
+- **GET** _/api/habits_
+- Request Body: None
+- Successful Response: 
+  - Status Code: 200
+  - Headers: 
+    - Content-Type: application/json
+- Response Body: 
 ```
   [{
     'id': 7,
@@ -50,21 +143,21 @@ Body:
 ```
 
 ### CREATE a new habit
-Returns the newly created habit
-Requires Authentication
-POST /api/habits
-Example Body:
+- Returns the newly created habit
+- Requires Authentication
+- **POST** _/api/habits_
+- Request Body:
 ```
 {
   'user_id': 8,
   'title: 'Do the dishes'
 }
 ```
-Successful Response: 
-Status Code: 200
-Headers: 
-  - Content-Type: application/json
-Body: 
+- Successful Response: 
+  - Status Code: 200
+  - Headers: 
+    - Content-Type: application/json
+- Response Body: 
 ```
   [{
     'id': 14,
@@ -82,21 +175,21 @@ Body:
 ```
 
 ### UPDATE a habit
-Returns the habit with updated values
-Requires Authentication
-PUT /api/habits/<habit_id>
-Example Body: 
+- Returns the habit with updated values
+- Requires Authentication
+- **PUT** _/api/habits/<int:habit_id>_
+- Request Body: 
 ```
 {
   'habit_id': 14,
   frequency: 2
 }
 ```
-Successful Response: 
-Status Code: 200
-Headers: 
-  - Content-Type: application/json
-Body: 
+- Successful Response: 
+  - Status Code: 200
+  - Headers: 
+    - Content-Type: application/json
+- Response Body: 
 ```
   [{
     'id': 8,
@@ -114,26 +207,30 @@ Body:
 ```
 
 ### DELETE a habit
-Returns a success message
-Requires Authentication
-DELETE /api/habits/<habit_id>
-Example Body: None
-Successful Response: 
-Status Code: 200
-Headers: 
-  - Content-Type: application/json
-Body: 
+- Returns a success message
+- Requires Authentication
+- **DELETE** _/api/habits/<int:habit_id>_
+- Request Body: None
+- Successful Response: 
+  - Status Code: 200
+  - Headers: 
+    - Content-Type: application/json
+- Response Body: 
 ```
 { 'message': 'success' }
 ```
 
 ## To-Dos
-### List all to-dos for a user
-- Endpoint: /users/<int:user_id>/todos
-- Method: GET
-- Description: Fetches all to-do items linked with the specified user_id.
-- Expected Response: 
-
+### Get all To-dos
+- List all to-dos for a user
+- Requires Authentication
+- **GET** _/users/<int:user_id>/todos_
+- Request Body: None
+- Successful Response: 
+  - Status Code: 200
+  - Headers: 
+    - Content-Type: application/json
+- Response Body: 
 ```
 [
   {
@@ -150,151 +247,197 @@ Body:
   }
 ]
 ```
+### Get To-do by id
+- View a single to-do for a user
+- Authorization Required
+- **GET** _/users/<int:user_id>/todos/<int:todo_id>_
+- Request Body: None
+- Successful Response: 
+  - Status Code: 200
+  - Headers: 
+    - Content-Type: application/json
+- Response Body: 
+```
+{ 
+  "id": 1, 
+  "title": "Buy groceries", 
+  "description": "Get milk, bread, and cheese", 
+  "user_id": 123 
+}
+```
+
+### POST new To-Do
+- Create a new to-do for a user
+- Authorization Required
+- **POST** _/users/<int:user_id>/todos_
+- Request Body:
+```
+{ 
+  "title": "Finish project", 
+  "description": "Complete the final report and review code" 
+}
+```
+- Successful Response: 
+  - Status Code: 200
+  - Headers: 
+    - Content-Type: application/json
+- Response Body: 
+```
+{ 
+  "id": 3, 
+  "title": "Finish project", 
+  "description": "Complete the final report and review code", 
+  "user_id": 123 
+}
+```
+
+### Update a to-do
+- Updates a preexisting to-do
+- Requires Authorization
+- **PUT ** _/users/<int:user_id>/todos/<int:todo_id>_
+- Request Body:
+```
+{ 
+  "title": "Visit doctor", 
+  "description": "Routine check-up at 3 pm" 
+}
+```
+- Successful Response: 
+  - Status Code: 200
+  - Headers: 
+    - Content-Type: application/json
+- Response Body:
+
+```
+{ 
+  "id": 2, 
+  "title": "Visit doctor", 
+  "description": "Routine check-up at 3 pm", 
+  "user_id": 123 
+}
+```
 
 
-### View a single to-do for a user
-- Endpoint: /users/<int:user_id>/todos/<int:todo_id>
-- Method: GET
-- Description: Retrieves one to-do item linked with the given user_id and todo_id.
-- Expected Response:json
-
-`{ "id": 1, "title": "Buy groceries", "description": "Get milk, bread, and cheese", "user_id": 123 }`
-
-- Error Response:json
-
-`{"error": "ToDo not found"}`
-
-
-### Create a new to-do for a user
-- Endpoint: /users/<int:user_id>/todos
-- Method: POST
-- Payload:json
-
-`{ "title": "Finish project", "description": "Complete the final report and review code" }`
-
-- Expected Response:json
-
-`{ "id": 3, "title": "Finish project", "description": "Complete the final report and review code", "user_id": 123 }`
-
-### Update a to-do for a user
-- Endpoint: /users/<int:user_id>/todos/<int:todo_id>
-- Method: PUT
-- Payload:json
-
-`{ "title": "Visit doctor", "description": "Routine check-up at 3 pm" }`
-
-- Expected Response:json
-
-`{ "id": 2, "title": "Visit doctor", "description": "Routine check-up at 3 pm", "user_id": 123 }`
-
-- Error Response:json
-
-`{"error": "ToDo not found"}`
-
-### Delete a to-do for a user
-- Endpoint: /users/<int:user_id>/todos/<int:todo_id>
-- Method: DELETE
-- Description: Removes the to-do item with the given todo_id linked to the user_id.
-- Expected Response:json
-
-`{"message": "Deleted successfully"}`
-
-- Error Response:json
-
-`{"error": "ToDo not found"} `
+### Delete a to-do
+- Returns a success message and removes the to-do from the database
+- Requires Authorization
+- **DELETE** _/users/<int:user_id>/todos/<int:todo_id>_
+- Request Body: None
+- Successful Response: 
+  - Status Code: 200
+  - Headers: 
+    - Content-Type: application/json
+- Response Body:
+```
+{
+  "message": "Deleted successfully"
+}
+```
 
 ## Daily Routes:
-### GET ALL DAILIES BY CURRENT USER:
-	/api/dailies 
-	GET
-	Auth Required (User must be signed in)
-	RESPONSE:
+### Get all Dailies
+- Get all records of Dailies under the signed in users's id from the database
+- Authorization Required
+- **GET** _/api/dailies _
+- Request Body: None
+- Successful Response: 
+  - Status Code: 200
+  - Headers: 
+    - Content-Type: application/json
+- Response Body:
 ```
-	{Dailies: [
-		{
-		 “id”: 1,
- “user_Id”: 1,
- “title”: “Water House Plants”, 
- “description” : “Give palm tree a full water can amount and give cactus a little spray” ,
- “repeats_frame”: 1,
- “repeats_frequency” : 2,
- “streak”: 5,
- “completed” : false,
- “due_date” : “2023-09-10”,
- “created_at”: “2023-07-10”,
- “updated_at” : “2023-07-15”
-},
-]}
+[{
+  “id”: 1,
+  “user_Id”: 1,
+  “title”: “Water House Plants”, 
+  “description”: “Give palm tree a full water can amount and give cactus a little spray”,
+  "strength": 1
+  “repeats_frame”: 1,
+  “repeats_frequency” : 2,
+  “streak”: 5,
+  “completed” : false,
+  “due_date” : “2023-09-10”,
+}]
 ```
 
 ### GET DAILY BY ID
-	/api/dailies/<id>
-	GET
-	AUTH Required (signed in user must be user on daily)
-	RESPONSE:
+- Get a Daily record from database by id
+- Requires Authentication
+- **GET** _/api/dailies/<int:id>_
+- Request Body: None
+- Successful Response: 
+  - Status Code: 200
+  - Headers: 
+    - Content-Type: application/json
+- Response Body:
 ```
 {
-
- “id”: 1,
- “user_Id”: 1,
- “title”: “Water House Plants” ,
- “description” : “Give palm tree a full water can amount and give cactus a little spray” ,
- “repeats_frame”: 1,
- “repeats_frequency” : 2,
- “streak”: 5,
- “completed” : false,
- “due_date” : “2023-09-10”,
- “created_at”: “2023-07-10”,
- “updated_at” : “2023-07-15”
+  “id”: 1,
+  “user_Id”: 1,
+  “title”: “Water House Plants”, 
+  “description”: “Give palm tree a full water can amount and give cactus a little spray”,
+  "strength": 1
+  “repeats_frame”: 1,
+  “repeats_frequency” : 2,
+  “streak”: 5,
+  “completed” : false,
+  “due_date” : “2023-09-10”,
 }
 ```
 
 ### CREATE NEW DAILY
-	/api/dailies
-	POST
-	AUTH: User must be signed in
-	REQ: 
+- Enter a new Daily record into the Database and return a dictionary object of the new record
+- Requires Authentication
+- **POST** _/api/dailies_
+- Request Body:
 ```
-		{
-		“title” : “Clean out Fridge”,
-		“description”: “Take out any leftovers, wipe down shelves, check for expired items to toss” ,
-		“repeats_frame”: 7,
-		“repeats_frequency”: 1
+{
+  “title”: “Clean out Fridge”,
+  “description”: “Take out any leftovers, wipe down shelves, check for expired items to toss”,
+  “repeats_frame”: 7,
+  “repeats_frequency”: 1
+  "strength" : 3
 }
 ```
-
-RES: 
+- Successful Response: 
+  - Status Code: 200
+  - Headers: 
+    - Content-Type: application/json
+- Response Body: 
 ```
 {
  “id”: 1,
  “user_Id”: 1,
  “title”: “Water House Plants” ,
- “description” : “Give palm tree a full water can amount and give cactus a little spray” ,
+ “description” : “Give palm tree a full water can amount and give cactus a little spray”,
+ "strength": 3
  “repeats_frame”: 1,
  “repeats_frequency” : 2,
  “streak”: 5,
  “completed” : false,
  “due_date” : “2023-09-10”,
- “created_at”: “2023-07-10”,
- “updated_at” : “2023-07-15”
 }
 ```
 
 ### UPDATE DAILY
-	/api/daily/<id>
-	PUT
-	AUTH: (signed in user must be owner of daily)
-	REQ: 
+- Change the record in the database and return a dictionary of the updated version
+- Authentication Required
+- **PUT** _/api/daily/<int:id>_
+- Request Body:
 ```
-		{
-		“title” : “Clean out Fridge”,
-		“description”: “Take out any leftovers, wipe down shelves, check for expired items to toss” ,
-		“repeats_frame”: 7,
-		“repeats_frequency”: 1
+{
+  “title” : “Clean out Fridge”,
+  “description”: “Take out any leftovers, wipe down shelves, check for expired items to toss” ,
+  “repeats_frame”: 7,
+  “repeats_frequency”: 1
+  "strength": 3
 }
 ```
-
-RES: 
+- Successful Response: 
+  - Status Code: 200
+  - Headers: 
+    - Content-Type: application/json
+- Response Body: 
 ```
 {
  “id”: 1,
@@ -306,14 +449,21 @@ RES:
  “streak”: 5,
  “completed” : false,
  “due_date” : “2023-09-10”,
- “created_at”: “2023-07-10”,
- “updated_at” : “2023-07-15”
 }
 ```
 
 ### DELETE DAILY
-	/api/daily/<id>
-	DELETE
-	AUTH: User must be owner of daily
-	RES:
-	`{“Message”: “Successfully deleted”}`
+- Remove a record of a daily from the database and return a success message
+- Requires Authentication
+- **DELETE** _/api/daily/<int:id>_
+- Request Body: None
+- Successful Response: 
+  - Status Code: 200
+  - Headers: 
+    - Content-Type: application/json
+- Response Body: 
+```
+{
+  “Message”: “Successfully deleted”
+}
+```
