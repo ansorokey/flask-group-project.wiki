@@ -2,14 +2,14 @@
 
 ## Users
 ### GET all users
--Returns a list of user dictionaries
--GET /api/users/
--REQ Body: NONE
--Successful Response:
---Status Code: 200
---Headers: 
+- Returns a list of user dictionaries
+- GET /api/users/
+- REQ Body: NONE
+- Successful Response:
+-- Status Code: 200
+-- Headers: 
   - Content-Type: application/json
--RES Body: 
+- RES Body: 
 ```
 {
     "users": [
