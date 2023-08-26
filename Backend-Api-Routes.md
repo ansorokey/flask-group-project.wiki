@@ -21,7 +21,7 @@
 ```
 ### GET user by id
 - Returns a dictionary with a users information
-- **GET** _/api/users/<int:id>_
+- **GET** /api/users/<int:id>
 - Request Body: NONE
 - Successful Response:
   - Status Code: 200
