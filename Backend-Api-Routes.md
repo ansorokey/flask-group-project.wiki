@@ -452,6 +452,30 @@
 }
 ```
 
+## Update Daily- Completed
+- Toggle the completed status on a daily and adjust the streak
+- Authentication Required
+- **PUT** _/api/daily/<int:id>/completed_
+- Request Body: NONE
+-- Successful Response: 
+  - Status Code: 200
+  - Headers: 
+    - Content-Type: application/json
+- Response Body: 
+```
+{
+ “id”: 1,
+ “user_Id”: 1,
+ “title”: “Water House Plants” ,
+ “description” : “Give palm tree a full water can amount and give cactus a little spray” ,
+ “repeats_frame”: 1,
+ “repeats_frequency” : 2,
+ “streak”: 5,
+ “completed” : false,
+ “due_date” : “2023-09-10”,
+}
+```
+
 ### DELETE DAILY
 - Remove a record of a daily from the database and return a success message
 - Requires Authentication
