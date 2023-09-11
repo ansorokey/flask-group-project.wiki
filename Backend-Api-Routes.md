@@ -132,10 +132,12 @@
     'userId': 4,
     'title': 'Walk Luna',
     'notes': 'Two laps around the block',
-    'difficulty': 'Easy',
+    'difficulty': 2,
     'frequency': 1,
-    'strength': 'Neutral',
-    'posCount':0,
+    'strength': 0,
+    'pos': true,
+    'neg': true,
+    'posCount': 0,
     'negCount': 0,
     'createdAt': '2023-08-22 18:51:53',
     'updatedAt': '2023-08-22 18:51:53'
@@ -150,7 +152,11 @@
 ```
 {
   'user_id': 8,
-  'title: 'Do the dishes'
+  'title: 'Do the dishes',
+  'notes': "Start with large pans",
+  'difficulty': 1,
+  'pos': true,
+  'neg': false,
 }
 ```
 - Successful Response: 
@@ -164,10 +170,12 @@
     'userId': 8,
     'title': 'Do the dishes',
     'notes': '',
-    'difficulty': 'Easy',
+    'difficulty': 2,
     'frequency': 1,
-    'strength': 'Neutral',
-    'posCount':0,
+    'strength': 0,
+    'pos': true,
+    'neg': false,
+    'posCount': 0,
     'negCount': 0,
     'createdAt': '2023-08-22 18:51:53',
     'updatedAt': '2023-08-22 18:51:53'
@@ -192,13 +200,15 @@
 - Response Body: 
 ```
   [{
-    'id': 8,
+    'id': 14,
     'userId': 4,
-    'title': 'Do the dishes',
+    'title': 'Walk the dog',
     'notes': 'Two laps around the block',
     'difficulty': 'Easy',
     'frequency': 1,
     'strength': 'Neutral',
+    'pos': true,
+    'neg': true,
     'posCount':0,
     'negCount': 0,
     'createdAt': '2023-08-22 18:51:53',
